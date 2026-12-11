@@ -9,12 +9,12 @@
 
 buildNpmPackage (finalAttrs: {
   pname = "apify-cli";
-  version = "1.14.0";
+  version = "1.15.0";
 
   # The npm release already contains the built CLI, with its version and commit filled in.
   src = fetchurl {
     url = "https://registry.npmjs.org/apify-cli/-/apify-cli-${finalAttrs.version}.tgz";
-    hash = "sha256-6l6PF/viq1BFW/7cLbTkkKzG376oGGGo1spFO8fiELY=";
+    hash = "sha256-HZclpoD/E6wgNpvlWWC/SVkPd2DDwynL5LEwBVy+YM8=";
   };
 
   # The npm release has no lockfile. scripts/update.sh generates both files.
@@ -23,7 +23,7 @@ buildNpmPackage (finalAttrs: {
     cp ${./package-lock.json} package-lock.json
   '';
 
-  npmDepsHash = "sha256-WdGJxGIKwDU9upRblsTdzmmkQm+7wrVnygDN2JIVygk=";
+  npmDepsHash = "sha256-2JRA+4ElV+2/MXFi7MocgWxTPtJJMKM6n0lPkEvhM18=";
 
   dontNpmBuild = true;
 
