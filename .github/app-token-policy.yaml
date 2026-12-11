@@ -1,0 +1,19 @@
+# Which workflows may get GitHub App tokens for this repository through apify/actions/get-github-app-token.
+# Read from the default branch by https://github.com/apify/github-app-oidc-server, see its README for the format.
+# apify-open-source-release-bot has no organization permissions, but every rule still lists explicit `permissions`.
+version: 1
+apps:
+  apify-open-source-release-bot:
+    # Opens the package update pull request and enables auto-merge on it (the branch itself is pushed with the
+    # GITHUB_TOKEN). A pull request opened with the GITHUB_TOKEN would not start CI.
+    - workflow: .github/workflows/update_package.yaml
+      refs:
+        - refs/heads/main
+      environments:
+        - automation
+      events:
+        - schedule
+        - workflow_dispatch
+      permissions:
+        contents: write
+        pull_requests: write
