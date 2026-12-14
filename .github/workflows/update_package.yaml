@@ -29,6 +29,7 @@ jobs:
     concurrency: update-${{ matrix.package }}
     permissions:
       contents: write
+      id-token: write # Required to get the app token.
     env:
       PACKAGE: ${{ matrix.package }}
     steps:
@@ -40,10 +41,19 @@ jobs:
           VERSION: ${{ inputs.version }}
         run: nix develop -c scripts/update.sh "$PACKAGE" "$VERSION"
 
+      - name: Get Open Source Release Bot token
+        id: app-token
+        uses: apify/actions/get-github-app-token@fdcde7e606040a4668377b94402d43f37acd5b19 # v1.15.0
+        with:
+          app: apify-open-source-release-bot
+          permissions: |
+            contents: write
+            pull_requests: write
+
       # A PR opened with GITHUB_TOKEN would not start the CI workflow.
       - name: Open PR and enable auto-merge
         env:
-          GH_TOKEN: ${{ secrets.APIFY_SERVICE_ACCOUNT_GITHUB_TOKEN }}
+          GH_TOKEN: ${{ steps.app-token.outputs.token }}
         run: |
           set -o errexit
           git diff --quiet && exit 0
