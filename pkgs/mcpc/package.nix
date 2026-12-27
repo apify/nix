@@ -8,11 +8,11 @@
 
 buildNpmPackage (finalAttrs: {
   pname = "mcpc";
-  version = "0.8.0";
+  version = "0.9.0";
 
   src = fetchurl {
     url = "https://registry.npmjs.org/@apify/mcpc/-/mcpc-${finalAttrs.version}.tgz";
-    hash = "sha256-WTOHowJjUe4eUp+yEXQHaAKe/Mz+9uYvnLbRwgt4lH4=";
+    hash = "sha256-kowtcHFVdOhu6dupO79nGeSTAmNmXjYj/56gHWUNqsw=";
   };
 
   # The npm release has no lockfile. scripts/update.sh generates both files.
@@ -21,7 +21,7 @@ buildNpmPackage (finalAttrs: {
     cp ${./package-lock.json} package-lock.json
   '';
 
-  npmDepsHash = "sha256-vREr3m0hF2PPefzWvZ/y450AzyRYj+Hjx6Y6qU7yVso=";
+  npmDepsHash = "sha256-JZGEi6du3fF31g/xceEdRmBVgaNDZg3O5dA9BuFNyLQ=";
 
   dontNpmBuild = true;
 
